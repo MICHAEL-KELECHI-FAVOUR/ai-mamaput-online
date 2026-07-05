@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================
+       1.0 META & CONFIGURATION
+       ============================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MamaPutOnline - Authentic Nigerian cooked meals delivered fresh to your doorstep. Order jollof rice, egusi soup, and more." />
+  <meta name="keywords" content="Nigerian food, food delivery, jollof rice, egusi soup, MamaPut, online restaurant" />
+  <title>MamaPutOnline - Fresh Nigerian Meals Delivered</title>
+
+  <!-- ============================================
+       2.0 TAILWIND CSS CONFIGURATION
+       ============================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+         theme: {
+            extend: {
+                colors: {
+                    brand: {
+                        dark: '#1a1a2e',      // ← Deep Charcoal (NEW)
+                        shade: '#252540',     // ← Slightly lighter
+                        orange: '#f97316',    // ← Keep your orange
+                        green: '#22c55e',     // ← Keep your green
+                    }
+                }
+            }
+        }
+    }
+  </script>
+
+  <!-- ============================================
+       3.0 EXTERNAL RESOURCES
+       ============================================ -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./CSS/output.css">
+</head>
+
+<body class="bg-brand-dark text-gray-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ============================================
+       4.0 NAVIGATION BAR
+       Sticky, dark blue background, responsive
+       ============================================ -->
+
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-sm border-b border-white/10 shadow-lg">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+        
+                  <!-- 4.1 Logo (Left) -->
+                <a href="#" class="flex items-center gap-3 shrink-0">
+
+                    <div class="w-10 h-10 bg-brand-orange rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-bowl-food text-white text-lg"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="text-xl font-bold text-white leading-tight">MamaPut<span class="text-brand-orange">Online</span></h1>
+                    </div>
+
+                </a>
+
+                    <!-- 4.2 Navigation Links (Center) -->
+
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="#home" class="text-brand-orange font-medium text-sm border-b-2 border-brand-orange pb-1">Home</a>
+
+                    <a href="#products" class="text-gray-300 hover:text-brand-orange text-sm font-medium transition-colors duration-200">Products</a>
+
+                    <a href="#service" class="text-gray-300 hover:text-brand-orange text-sm font-medium transition-colors duration-200">Customer Service</a>
+
+                    <a href="#contact" class="text-gray-300 hover:text-brand-orange text-sm font-medium transition-colors duration-200">Contact Us</a>
+          
+                    <!-- 4.3 Categories Dropdown -->
+                    <div class="group relative">
+
+                        <button class="flex items-center gap-1 text-gray-300 hover:text-brand-orange text-sm font-medium transition-colors duration-200 py-5">
+                                Categories
+                            <i class="fa-solid fa-chevron-down text-xs ml-1"></i>
+                        </button>
+
+                    <div class="hidden group-hover:block absolute top-full left-0 bg-white rounded-xl shadow-2xl py-2 w-48 z-50 border border-gray-100">
+
+                        <a href="#soups" class="flex items-center gap-3 px-4 py-2.5 text-gray-800 hover:bg-gray-50 hover:text-brand-orange transition-colors text-sm">
+                        <i class="fa-solid fa-utensils text-brand-orange w-5"></i> Soups
+                        </a>
+
+                        <a href="#rice" class="flex items-center gap-3 px-4 py-2.5 text-gray-800 hover:bg-gray-50 hover:text-brand-orange transition-colors text-sm">
+                        <i class="fa-solid fa-bowl-rice text-brand-orange w-5"></i> Rice
+                        </a>
+
+                        <a href="#local" class="flex items-center gap-3 px-4 py-2.5 text-gray-800 hover:bg-gray-50 hover:text-brand-orange transition-colors text-sm">
+                        <i class="fa-solid fa-leaf text-brand-orange w-5"></i> Local Delicacies
+                        </a>
+
+                        <a href="#meat" class="flex items-center gap-3 px-4 py-2.5 text-gray-800 hover:bg-gray-50 hover:text-brand-orange transition-colors text-sm">
+                        <i class="fa-solid fa-drumstick-bite text-brand-orange w-5"></i> Meat
+                        </a>
+
+                        <a href="#yam" class="flex items-center gap-3 px-4 py-2.5 text-gray-800 hover:bg-gray-50 hover:text-brand-orange transition-colors text-sm">
+                        <i class="fa-solid fa-bread-slice text-brand-orange w-5"></i> Yam
+                        </a>
+
+                        <a href="#plantain" class="flex items-center gap-3 px-4 py-2.5 text-gray-800 hover:bg-gray-50 hover:text-brand-orange transition-colors text-sm">
+                        <i class="fa-solid fa-banana text-brand-orange w-5"></i> Plantain
+                        </a>
+
+                    </div>
+
+                </div>
+
+                </nav>
+
+                         <!-- 4.4 Right Side: Search + Icons -->
+                    <div class="flex items-center gap-4">
+          
+                            <!-- Search Bar -->
+                        <div class="relative hidden sm:flex items-center">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 text-gray-400 text-sm pointer-events-none"></i>
+                            <input 
+                            type="text" 
+                            placeholder="Search meals..." 
+                            class="w-32 lg:w-40 pl-9 pr-3 py-2 text-sm rounded-full bg-white/10 text-white placeholder-gray-400 border border-white/20 focus:outline-none focus:bg-white/20 focus:border-brand-orange focus:w-48 transition-all duration-300"/>
+                        </div>
+
+                                <!-- Favorites Icon -->
+                        <button class="relative text-gray-300 hover:text-brand-orange transition-colors" aria-label="Favorites">
+                            <i class="fa-regular fa-heart text-xl"></i>
+                            <span class="absolute -top-2 -right-2 w-5 h-5 bg-brand-orange text-white text-[10px] font-bold rounded-full flex items-center justify-center">3</span>
+                        </button>
+
+                                    <!-- Cart Icon -->
+                        <button class="relative text-gray-300 hover:text-brand-orange transition-colors" aria-label="Cart">
+                            <i class="fa-solid fa-cart-shopping text-xl"></i>
+                            <span class="absolute -top-2 -right-2 w-5 h-5 bg-brand-green text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+                        </button>
+
+                            <!-- Mobile Menu -->
+                        <button class="lg:hidden text-white p-2" aria-label="Menu">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+    </header>
+
+  <!-- ============================================
+       5.0 HERO SECTION
+       ~60vh height, split layout, high-quality food image
+       ============================================ -->
+    <section id="home" class="relative min-h-[60vh] flex items-center overflow-hidden">
+    
+            <!-- Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-dark via-brand-shade to-brand-dark"></div>
+    
+            <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-brand-orange/10 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-brand-green/10 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        
+                             <!-- 5.1 Left Side: Text Content -->
+                    <div>
+
+                        <span class="inline-flex items-center gap-2 text-brand-orange text-sm font-semibold tracking-wider uppercase mb-4">
+                            <i class="fa-solid fa-fire"></i>
+                            Fresh & Hot Daily
+                        </span>
+          
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+                            Fresh Nigerian Meals<br>
+                            <span class="text-brand-orange">Delivered</span> To Your<br>
+                            Doorstep
+                        </h2>
+          
+                        <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
+                             Enjoy delicious home-style Nigerian dishes prepared fresh daily and delivered to your location. 
+                             From smoky jollof rice to rich egusi soup — taste the comfort of home.
+                        </p>
+
+                        
+                        <div class="flex flex-wrap gap-4">
+
+                             <a href="#products" class="inline-flex items-center gap-2 px-8 py-4 bg-brand-orange hover:bg-orange-600 text-white font-bold rounded-full transition-all duration-200 shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            Order Now
+                            </a>
+
+                            <a href="#products" class="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 hover:border-brand-orange text-white hover:text-brand-orange font-bold rounded-full transition-all duration-200">
+                            <i class="fa-solid fa-utensils"></i>
+                            View Menu
+                            </a>
+
+                        </div>
+
+                <!-- Trust Indicators -->
+            <div class="flex flex-wrap gap-6 mt-10 text-sm text-gray-400">
+
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-brand-green"></i>
+                    30-45 Min Delivery
+                </span>
+
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-star text-brand-orange"></i>
+                    4.9 Rating
+                </span>
+
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-brand-green"></i>
+                    100% Hygienic
+                </span>
+            
+            </div>
+
+        </div>
+
+        <!-- 5.2 Right Side: Hero Image -->
+        <div class="relative hidden lg:block">
+
+            <div class="absolute -inset-4 bg-brand-orange/20 rounded-full blur-3xl"></div>
+
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+
+                    <img 
+                    src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=800&h=600&fit=crop&q=85" 
+                    alt="Steaming Egusi Soup and Pounded Yam - Authentic Nigerian Cuisine" 
+                    class="w-full h-[500px] object-cover"
+                    />
+
+                </div>
+                                <!-- Overlay Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent"></div>
+            
+                             <!-- Floating Badge -->
+                <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur rounded-xl px-4 py-3 shadow-lg">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-10 h-10 bg-brand-orange/10 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-fire text-brand-orange"></i>
+                        </div>
+
+                        <div>
+                            <p class="text-gray-900 font-bold text-sm">Hot & Fresh</p>
+                            <p class="text-gray-500 text-xs">Prepared on order</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+                    <!-- ============================================
+                            6.0 MAIN PRODUCT SECTION
+                            Two-column: sticky sidebar + product grid
+                        ============================================ -->
+    <section id="products" class="py-20 bg-brand-shade">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+                            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-orange text-sm font-semibold tracking-wider uppercase">Our Menu</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Delicious Nigerian Dishes</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Browse our categories and order your favorite meals</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+        
+                            <!-- 6.1 Left Sidebar: Sticky Category Navigation -->
+                <aside class="lg:w-64 shrink-0">
+
+                    <div class="lg:sticky lg:top-24 bg-brand-dark rounded-2xl border border-white/10 overflow-hidden">
+
+                        <div class="bg-brand-orange px-4 py-3">
+                            <h3 class="text-white font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-list"></i>
+                            Categories
+                            </h3>
+                        </div>
+
+                        <nav class="flex flex-col py-2">
+              
+                                    <!-- Breakfast -->
+                            <a href="#breakfast" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all border-l-2 border-transparent hover:border-brand-orange">
+                            <i class="fa-solid fa-sun text-brand-orange w-5"></i>
+                            Breakfast
+                            </a>
+              
+                                    <!-- Rice Dishes -->
+                            <a href="#rice" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all border-l-2 border-transparent hover:border-brand-orange">
+                            <i class="fa-solid fa-bowl-rice text-brand-orange w-5"></i>
+                            Rice Dishes
+                            </a>
+              
+                                    <!-- Soups -->
+                            <a href="#soups" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all border-l-2 border-transparent hover:border-brand-orange">
+                            <i class="fa-solid fa-utensils text-brand-orange w-5"></i>
+                            Soups
+                            </a>
+              
+                                <!-- Local Delicacies -->
+                            <a href="#local" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all border-l-2 border-transparent hover:border-brand-orange">
+                            <i class="fa-solid fa-leaf text-brand-orange w-5"></i>
+                            Local Delicacies
+                            </a>
+              
+                                <!-- Meat & Protein -->
+                            <a href="#meat" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all border-l-2 border-transparent hover:border-brand-orange">
+                            <i class="fa-solid fa-drumstick-bite text-brand-orange w-5"></i>
+                            Meat & Protein
+                            </a>
+
+                        </nav>
+
+                                    <!-- Quick Info -->
+                     <div class="border-t border-white/10 px-4 py-4 space-y-3">
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <i class="fa-solid fa-clock text-brand-green"></i>
+                        <span>Open: 7am - 9pm</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <i class="fa-solid fa-truck-fast text-brand-green"></i>
+                        <span>Same-day delivery</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <i class="fa-solid fa-phone text-brand-green"></i>
+                        <span>0800-MAMAPUT</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- 6.2 Right Product Display: 5 Rows × 4 Cards -->
+        <div class="flex-1 space-y-16">
+
+          <!-- ROW 1: Breakfast -->
+    <section id="breakfast">
+
+         <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-sun text-brand-orange text-xl"></i>
+            <h3 class="text-2xl font-bold text-white">Breakfast</h3>
+            <span class="ml-auto text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">4 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+              <!-- Card 1: Okpa -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+                    <img src="./images/okpa.jpg.jpeg" alt="Okpa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">15% OFF</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Okpa</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 wrap · ~250g</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦850</span>
+                    <span class="text-gray-500 text-sm line-through">₦1,000</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 2: Akara -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+                
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/akara.jpg.jpeg" alt="Akara" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">POPULAR</span>
+
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+            <div class="p-4">
+                <h4 class="font-bold text-white mb-1">Akara</h4>
+                <p class="text-gray-500 text-xs mb-3">5 pieces · fried fresh</p>
+                <div class="flex items-center gap-2 mb-4">
+                <span class="text-brand-orange font-bold text-lg">₦600</span>
+                <span class="text-gray-500 text-sm line-through">₦750</span>
+            </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 3: Moi Moi -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/moi-moi.jpg.jpeg" alt="Moi Moi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">10% OFF</span>
+
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+            <div class="p-4">
+
+                <h4 class="font-bold text-white mb-1">Moi Moi</h4>
+                <p class="text-gray-500 text-xs mb-3">2 wraps · with egg</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦900</span>
+                    <span class="text-gray-500 text-sm line-through">₦1,000</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 4: Pancakes -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/pancakes.jpg.jpeg" alt="Pancakes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">FRESH</span>
+
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+            <div class="p-4">
+
+                <h4 class="font-bold text-white mb-1">Pancakes</h4>
+
+                <p class="text-gray-500 text-xs mb-3">3 pieces · with honey</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦700</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+          <!-- ROW 2: Rice Dishes -->
+    <section id="rice">
+
+        <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-bowl-rice text-brand-orange text-xl"></i>
+            <h3 class="text-2xl font-bold text-white">Rice Dishes</h3>
+            <span class="ml-auto text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">4 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+              <!-- Card 1: Jollof Rice -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/jellof-rice.jpg.jpeg" alt="Jollof Rice" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">BESTSELLER</span>
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+
+                    <h4 class="font-bold text-white mb-1">Jollof Rice</h4>
+
+                    <p class="text-gray-500 text-xs mb-3">1 plate · with chicken</p>
+
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-brand-orange font-bold text-lg">₦2,200</span>
+                        <span class="text-gray-500 text-sm line-through">₦2,500</span>
+                    </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+              <!-- Card 2: Fried Rice -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/fried-rice.jpg.jpeg" alt="Fried Rice" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">20% OFF</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Fried Rice</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 plate · with turkey</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦2,400</span>
+                    <span class="text-gray-500 text-sm line-through">₦3,000</span>
+                </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+            </div>
+
+        </div>
+
+              <!-- Card 3: Ofe Akwu & Rice -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/ofe-akwu.jpg.jpeg" alt="Ofe Akwu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">15% OFF</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Ofe Akwu & Rice</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 plate · palm nut stew</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦2,550</span>
+                    <span class="text-gray-500 text-sm line-through">₦3,000</span>
+                </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+            </div>
+
+        </div>
+
+              <!-- Card 4: Rice & Sauce -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+                
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/sauce.jpg.jpeg" alt="Rice and Sauce" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">VALUE</span>
+
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+            <div class="p-4">
+
+                <h4 class="font-bold text-white mb-1">Rice & Sauce</h4>
+
+                <p class="text-gray-500 text-xs mb-3">1 plate · tomato stew</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦1,800</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+          <!-- ROW 3: Soups -->
+    <section id="soups">
+
+        <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-utensils text-brand-orange text-xl"></i>
+            <h3 class="text-2xl font-bold text-white">Soups</h3>
+            <span class="ml-auto text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">4 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+              <!-- Card 1: Egusi Soup -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/egusi.jpg.jpeg" alt="Egusi Soup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">TOP PICK</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+
+                    <h4 class="font-bold text-white mb-1">Egusi Soup</h4>
+
+                    <p class="text-gray-500 text-xs mb-3">1 pot · assorted meat</p>
+
+                    <div class="flex items-center gap-2 mb-4">
+
+                    <span class="text-brand-orange font-bold text-lg">₦3,200</span>
+
+                    <span class="text-gray-500 text-sm line-through">₦3,800</span>
+
+                </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+            </div>
+
+        </div>
+
+              <!-- Card 2: Okro Soup -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/okro.jpg.jpeg" alt="Okro Soup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">10% OFF</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Okro Soup</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 pot · with seafood</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦2,700</span>
+                    <span class="text-gray-500 text-sm line-through">₦3,000</span>
+                </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+            </div>
+
+        </div>
+
+              <!-- Card 3: Oha Soup -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/oha.jpg.jpeg" alt="Oha Soup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">TRADITIONAL</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Oha Soup</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 pot · Igbo style</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦3,500</span>
+                    <span class="text-gray-500 text-sm line-through">₦4,000</span>
+                </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+
+            </div>
+              
+        </div>
+
+              <!-- Card 4: Bitter Leaf Soup -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/bitterleaf.jpg.jpeg" alt="Bitter Leaf Soup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">20% OFF</span>
+
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Bitter Leaf Soup</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 pot · with goat meat</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦3,200</span>
+                    <span class="text-gray-500 text-sm line-through">₦4,000</span>
+                </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+          <!-- ROW 4: Local Delicacies -->
+    <section id="local">
+
+        <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-leaf text-brand-orange text-xl"></i>
+            <h3 class="text-2xl font-bold text-white">Local Delicacies</h3>
+            <span class="ml-auto text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">4 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+              <!-- Card 1: Roasted Yam & Pepper Sauce -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/bole.jpg.jpeg" alt="Roasted Yam" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">STREET FAVE</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+            <div class="p-4">
+                <h4 class="font-bold text-white mb-1">Roasted Yam & Pepper</h4>
+                <p class="text-gray-500 text-xs mb-3">1 serving · with sauce</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦1,500</span>
+                    <span class="text-gray-500 text-sm line-through">₦1,800</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 2: Abacha -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/abacha.jpg.jpeg" alt="Abacha" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">IGBO CLASSIC</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+            <div class="p-4">
+                <h4 class="font-bold text-white mb-1">Abacha</h4>
+                <p class="text-gray-500 text-xs mb-3">1 plate · with ugba</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦1,200</span>
+                    <span class="text-gray-500 text-sm line-through">₦1,500</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 3: Plantain Porridge -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/unripe-plaintain.jpg.jpeg" alt="Plantain Porridge" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">10% OFF</span>
+
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+            <div class="p-4">
+                <h4 class="font-bold text-white mb-1">Plantain Porridge</h4>
+                <p class="text-gray-500 text-xs mb-3">1 bowl · unripe plantain</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦1,350</span>
+                    <span class="text-gray-500 text-sm line-through">₦1,500</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 4: Achicha -->
+        <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+            <div class="relative h-48 overflow-hidden">
+
+                <img src="./images/achicha.jpg.jpeg" alt="Achicha" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">TRADITIONAL</span>
+                <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                <i class="fa-regular fa-heart text-sm"></i>
+                </button>
+
+            </div>
+
+            <div class="p-4">
+
+                <h4 class="font-bold text-white mb-1">Achicha</h4>
+                <p class="text-gray-500 text-xs mb-3">1 plate · cocoyam</p>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦1,800</span>
+                    <span class="text-gray-500 text-sm line-through">₦2,200</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+          
+    </section>
+
+          <!-- ROW 5: Meat & Protein -->
+    <section id="meat">
+
+        <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-drumstick-bite text-brand-orange text-xl"></i>
+            <h3 class="text-2xl font-bold text-white">Meat & Protein</h3>
+            <span class="ml-auto text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full">4 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+              <!-- Card 1: Grilled Chicken -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/grilled-chiken.jpg.jpeg" alt="Grilled Chicken" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">#1 SOLD</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Grilled Chicken</h4>
+                    <p class="text-gray-500 text-xs mb-3">½ bird · suya spiced</p>
+                    <div class="flex items-center gap-2 mb-4">
+                    <span class="text-brand-orange font-bold text-lg">₦3,500</span>
+                    <span class="text-gray-500 text-sm line-through">₦4,000</span>
+                </div>
+
+                <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+              <!-- Card 2: Nkwobi -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/nkwobi.jpg.jpeg" alt="Nkwobi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">25% OFF</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+
+                  <h4 class="font-bold text-white mb-1">Nkwobi</h4>
+                  <p class="text-gray-500 text-xs mb-3">1 bowl · cow foot</p>
+                  
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-brand-orange font-bold text-lg">₦4,500</span>
+                        <span class="text-gray-500 text-sm line-through">₦6,000</span>
+                    </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+
+                </div>
+              
+            </div>
+
+              <!-- Card 3: Pepper Soup -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/pepper-soup.jpg.jpeg" alt="Pepper Soup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">SPICY</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Catfish Pepper Soup</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 bowl · point & kill</p>
+
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-brand-orange font-bold text-lg">₦4,200</span>
+                        <span class="text-gray-500 text-sm line-through">₦5,000</span>
+                    </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+
+                </div>
+              
+            </div>
+
+              <!-- Card 4: Grilled Turkey -->
+            <div class="group bg-brand-dark rounded-2xl overflow-hidden border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10">
+
+                <div class="relative h-48 overflow-hidden">
+
+                    <img src="./images/grilled-turkey.jpg.jpeg" alt="Grilled Turkey" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+                    <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full">PREMIUM</span>
+
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-brand-orange transition-colors" aria-label="Add to favorites">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+
+                </div>
+
+                <div class="p-4">
+                    <h4 class="font-bold text-white mb-1">Grilled Turkey</h4>
+                    <p class="text-gray-500 text-xs mb-3">1 thigh · marinated</p>
+
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-brand-orange font-bold text-lg">₦5,500</span>
+                        <span class="text-gray-500 text-sm line-through">₦6,500</span>
+                    </div>
+
+                    <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-brand-orange/10 hover:bg-brand-orange text-brand-orange hover:text-white rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+  <!-- ============================================
+       7.0 WHY CHOOSE US SECTION
+       Three feature cards with icons
+       ============================================ -->
+    <section id="service" class="py-20 bg-brand-dark">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+                         <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-orange text-sm font-semibold tracking-wider uppercase">Why Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Why Choose MamaPutOnline?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+                        <!-- Feature 1: Fast Delivery -->
+                <div class="group bg-brand-shade rounded-2xl p-8 border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10 text-center">
+
+                    <div class="w-20 h-20 mx-auto bg-brand-orange/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-orange/20 transition-colors">
+                    <i class="fa-solid fa-truck-fast text-brand-orange text-3xl"></i>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3">Fast Delivery</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                    We deliver your meals hot and fresh within 30-45 minutes. Our logistics team ensures 
+                    your food arrives at the perfect temperature, ready to enjoy.
+                    </p>
+
+                </div>
+
+            
+
+                            <!-- Feature 2: Freshly Prepared -->
+                <div class="group bg-brand-shade rounded-2xl p-8 border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10 text-center">
+
+                    <div class="w-20 h-20 mx-auto bg-brand-green/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-green/20 transition-colors">
+                    <i class="fa-solid fa-fire-burner text-brand-green text-3xl"></i>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white mb-3">Freshly Prepared Meals</h3>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                    Every dish is cooked fresh upon order using authentic Nigerian recipes and the finest 
+                    ingredients. No microwaves, no reheating — just fresh home-style cooking.
+                    </p>
+
+                </div>
+
+                    <!-- Feature 3: Affordable Prices -->
+                <div class="group bg-brand-shade rounded-2xl p-8 border border-white/10 hover:border-brand-orange/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-brand-orange/10 text-center">
+
+                    <div class="w-20 h-20 mx-auto bg-brand-orange/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-orange/20 transition-colors">
+                    <i class="fa-solid fa-tags text-brand-orange text-3xl"></i>
+                    </div>
+
+                        <h3 class="text-xl font-bold text-white mb-3">Affordable Prices</h3>
+
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                        Enjoy premium Nigerian cuisine at prices that won't break the bank. Regular discounts, 
+                        combo deals, and loyalty rewards for our valued customers.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        
+        </div>
+
+    </section>
+
+  <!-- ============================================
+       8.0 TESTIMONIALS SECTION
+       Three customer testimonial cards
+       ============================================ -->
+    <section class="py-20 bg-brand-shade">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+                <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-orange text-sm font-semibold tracking-wider uppercase">Testimonials</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">What Our Customers Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+                    <!-- Testimonial 1 -->
+                <div class="bg-brand-dark rounded-2xl p-8 border border-white/10 hover:border-brand-orange/30 transition-all duration-300">
+          
+                <div class="flex items-center gap-4 mb-6">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-14 h-14 rounded-full object-cover border-2 border-brand-orange" />
+                <div>
+
+                <h4 class="font-bold text-white">Chioma Nwosu</h4>
+              
+                <div class="flex gap-1 text-brand-orange text-sm">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+            </div>
+
+        </div>
+            <p class="text-gray-400 text-sm leading-relaxed italic">
+            "The egusi soup tastes exactly like my grandmother's recipe! Fast delivery and the food 
+            was still piping hot. MamaPutOnline is now my go-to for authentic Nigerian meals."
+            </p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-brand-dark rounded-2xl p-8 border border-white/10 hover:border-brand-orange/30 transition-all duration-300">
+          
+            <div class="flex items-center gap-4 mb-6">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-14 h-14 rounded-full object-cover border-2 border-brand-orange" />
+            <div>
+
+              <h4 class="font-bold text-white">Emeka Okafor</h4>
+
+                <div class="flex gap-1 text-brand-orange text-sm">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+            <p class="text-gray-400 text-sm leading-relaxed italic">
+            "As a busy professional, I don't have time to cook. MamaPutOnline saves me every week. 
+            The jollof rice is incredible and the portions are generous. Highly recommend!"
+            </p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-brand-dark rounded-2xl p-8 border border-white/10 hover:border-brand-orange/30 transition-all duration-300">
+
+          <div class="flex items-center gap-4 mb-6">
+
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-14 h-14 rounded-full object-cover border-2 border-brand-orange" />
+
+            <div>
+
+              <h4 class="font-bold text-white">Amina Bello</h4>
+
+              <div class="flex gap-1 text-brand-orange text-sm">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+
+            </div>
+
+          </div>
+
+          <p class="text-gray-400 text-sm leading-relaxed italic">
+            "Finally, a food delivery service that understands Nigerian cuisine! The pepper soup 
+            is spicy just how I like it. Great prices and excellent customer service too."
+          </p>
+
+        </div>
+
+    </section>
+
+  <!-- ============================================
+       9.0 CONTACT SECTION
+       Contact form + information
+       ============================================ -->
+  <section id="contact" class="py-20 bg-brand-dark">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="text-brand-orange text-sm font-semibold tracking-wider uppercase">Get In Touch</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Contact Us</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <!-- 9.1 Contact Form -->
+        <div class="bg-brand-shade rounded-2xl p-8 border border-white/10">
+
+          <form class="space-y-6">
+
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+              <input 
+                type="text" 
+                id="contact-name" 
+                placeholder="Your full name"
+                class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <input 
+                type="email" 
+                id="contact-email" 
+                placeholder="your@email.com"
+                class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="contact-phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+              <input 
+                type="tel" 
+                id="contact-phone" 
+                placeholder="0800 000 0000"
+                class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+              <textarea 
+                id="contact-message" 
+                rows="4" 
+                placeholder="How can we help you?"
+                class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button 
+              type="submit" 
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-brand-orange hover:bg-orange-600 text-white font-bold rounded-xl transition-all duration-200 shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              Send Message
+            </button>
+
+          </form>
+
+        </div>
+
+        <!-- 9.2 Contact Information -->
+        <div class="flex flex-col justify-center space-y-8">
+          
+          <div>
+
+            <h3 class="text-2xl font-bold text-white mb-6">Contact Information</h3>
+
+            <div class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-envelope text-brand-orange text-xl"></i>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-white mb-1">Email</h4>
+                  <p class="text-gray-400 text-sm">hello@mamaputonline.com</p>
+                  <p class="text-gray-400 text-sm">support@mamaputonline.com</p>
+                </div>
+
+              </div>
+
+              <div class="flex items-start gap-4">
+
+                <div class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-phone text-brand-green text-xl"></i>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-white mb-1">Phone</h4>
+                  <p class="text-gray-400 text-sm">0800-MAMAPUT</p>
+                  <p class="text-gray-400 text-sm">+234 801 234 5678</p>
+                </div>
+
+              </div>
+
+              <div class="flex items-start gap-4">
+
+                <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-location-dot text-brand-orange text-xl"></i>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-white mb-1">Address</h4>
+                  <p class="text-gray-400 text-sm">123 Lagos Street, Victoria Island</p>
+                  <p class="text-gray-400 text-sm">Lagos, Nigeria</p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Operating Hours -->
+          <div class="bg-brand-shade rounded-xl p-6 border border-white/10">
+
+            <h4 class="font-semibold text-white mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-clock text-brand-orange"></i>
+              Operating Hours
+            </h4>
+
+            <div class="space-y-2 text-sm">
+
+              <div class="flex justify-between text-gray-400">
+                <span>Monday - Friday</span>
+                <span class="text-white">7:00 AM - 9:00 PM</span>
+              </div>
+
+              <div class="flex justify-between text-gray-400">
+                <span>Saturday - Sunday</span>
+                <span class="text-white">8:00 AM - 10:00 PM</span>
+              </div>
+
+            </div>
+            
+          </div>
+
+        </div>
+
+    </section>
+
+  <!-- ============================================
+       10.0 FOOTER
+       Sticky footer with logo, links, social icons
+       ============================================ -->
+    <footer class="mt-auto bg-brand-dark border-t border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        
+                    <!-- 10.1 Logo -->
+                <div class="flex items-center gap-3 justify-center md:justify-start">
+
+                    <div class="w-10 h-10 bg-brand-orange rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-bowl-food text-white text-lg"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-white">MamaPut<span class="text-brand-orange">Online</span></h2>
+                </div>
+
+                            <!-- 10.2 Quick Links -->
+                <div class="flex items-center justify-center gap-6 text-sm">
+                    <a href="#home" class="text-gray-400 hover:text-brand-orange transition-colors">Home</a>
+                    <a href="#products" class="text-gray-400 hover:text-brand-orange transition-colors">Products</a>
+                    <a href="#contact" class="text-gray-400 hover:text-brand-orange transition-colors">Contact</a>
+                </div>
+
+                            <!-- 10.3 Social Media Icons -->
+                <div class="flex items-center justify-center md:justify-end gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-blue-600/20 hover:bg-blue-600 flex items-center justify-center text-blue-400 hover:text-white transition-all duration-300" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-pink-600/20 hover:bg-pink-600 flex items-center justify-center text-pink-400 hover:text-white transition-all duration-300" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-sky-500/20 hover:bg-sky-500 flex items-center justify-center text-sky-400 hover:text-white transition-all duration-300" aria-label="X (Twitter)">
+                    <i class="fa-brands fa-x-twitter text-sm"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-green-500/20 hover:bg-green-500 flex items-center justify-center text-green-400 hover:text-white transition-all duration-300" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </a>
+                </div>
+
+            </div>
+
+                        <!-- Copyright -->
+            <div class="mt-8 pt-8 border-t border-white/10 text-center">
+                <p class="text-gray-500 text-sm">
+                © 2026 MamaPutOnline. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
